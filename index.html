@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Math Challenges - Dark Purple Edition</title>
+<style>
+  body {
+   font-family: 'Segoe UI', Arial, sans-serif;
+   background: #0f001a; 
+   color: #e0e0e0;
+   text-align: center;
+   padding: 40px;
+   min-height: 100vh;
+   margin: 0;
+ }
+ .container {
+   max-width: 750px;
+   margin: 0 auto;
+   background: #1a0033; /
+   padding: 35px;
+   border-radius: 16px;
+   box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+   border: 1px solid #4B0082;
+ }
+ h1 {
+   color: white;
+   text-shadow: 0 0 10px #9d4edd;
+   margin-top: 0;
+ }
+ .task {
+   background: #2a0055;
+   padding: 25px;
+   margin: 25px 0;
+   border-radius: 12px;
+   border-left: 5px solid #9d4edd;
+   box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+ }
+ h2 {
+   color: #d8b4fe;
+   margin-top: 0;
+ }
+ input {
+   padding: 12px;
+   margin: 10px;
+   font-size: 16px;
+   width: 220px;
+   border: 2px solid #4B0082;
+   border-radius: 8px;
+   background: #1e0039;
+   color: white;
+ }
+ input:focus {
+   outline: none;
+   border-color: #9d4edd;
+   box-shadow: 0 0 8px #9d4edd;
+ }
+ button {
+   padding: 12px 24px;
+   font-size: 16px;
+   background: #9d4edd;
+   color: black;
+   font-weight: bold;
+   border: none;
+   border-radius: 8px;
+   cursor: pointer;
+   transition: all 0.3s;
+   box-shadow: 0 4px 10px rgba(157,78,221,0.4);
+ }
+ button:hover {
+   background: #c19dff;
+   transform: translateY(-2px);
+   box-shadow: 0 6px 15px rgba(157,78,221,0.6);
+ }
+ .result {
+   margin-top: 20px;
+   font-size: 26px;
+   font-weight: bold;
+   min-height: 40px;
+   color: white;
+ }
+ .error {
+   color: #ff6b6b;
+   font-weight: normal;
+   font-size: 18px;
+ }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Math Challenges</h1>
+
+  <div class="task">
+    <h2>1. Factorial N!</h2>
+    <p>Enter a number ≥ 0 (0! = 1)</p>
+    <input type="number" id="factInput" placeholder="Enter N" min="0">
+    <button onclick="calculateFactorial()">Calculate Factorial</button>
+    <div class="result" id="factResult"></div>
+  </div>
+
+  <div class="task">
+    <h2>2. Sum of Numbers 1 to N</h2>
+    <p>Adds 1 + 2 + ... + N (N ≥ 1)</p>
+    <input type="number" id="sumInput" placeholder="Enter N" min="1">
+    <button onclick="calculateSum()">Calculate Sum</button>
+    <div class="result" id="sumResult"></div>
+  </div>
+
+  <div class="task">
+    <h2>3. Sum of Odd and Even Numbers</h2>
+    <p>Shows sum of odd and even numbers up to N</p>
+    <input type="number" id="oddEvenInput" placeholder="Enter N" min="1">
+    <button onclick="calculateOddEven()">Calculate</button>
+    <div class="result" id="oddEvenResult"></div>
+  </div>
+</div>
+
+<script>
+
+function calculateFactorial() {
+  let n = parseInt(document.getElementById("factInput").value);
+  let div = document.getElementById("factResult");
+  if (isNaN(n) || n < 0) {
+    div.innerHTML = "<span class='error'>Please enter a number ≥ 0</span>";
+    return;
+  }
+  if (n === 0 || n === 1) { div.innerHTML = "Answer: 1"; return; }
+  let f = 1n; 
+  for (let i = 2n; i <= n; i++) f *= i;
+  div.innerHTML = `Answer: ${f}`;
+}
+
+function calculateSum() {
+  let n = parseInt(document.getElementById("sumInput").value);
+  let div = document.getElementById("sumResult");
+  if (isNaN(n) || n < 1) {
+    div.innerHTML = "<span class='error'>Please enter a number ≥ 1</span>";
+    return;
+  }
+  let sum = n * (n + 1) / 2;
+  div.innerHTML = `Answer: ${sum}`;
+}
+
+function calculateOddEven() {
+  let n = parseInt(document.getElementById("oddEvenInput").value);
+  let div = document.getElementById("oddEvenResult");
+  if (isNaN(n) || n < 1) {
+    div.innerHTML = "<span class='error'>Please enter a number ≥ 1</span>";
+    return;
+  }
+  let odd = ((n + 1) / 2) ** 2;          
+  let even = n % 2 === 0 ? (n/2) * (n+1) : ((n-1)/2) * n;
+  div.innerHTML = `Sum of Odd = ${odd}, Sum of Even = ${even}`;
+}
+</script>
+
+</body>
+</html>
